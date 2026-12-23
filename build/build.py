@@ -118,6 +118,9 @@ def deck(b, first):
     nav = '<button class="pv" aria-label="이전 슬라이드" disabled><i></i></button><button class="nx" aria-label="다음 슬라이드"><i></i></button>' if c > 1 else ''
     return f'<div class="deck"><ul>{im}</ul><p>{nav}<span><b>1</b> / {c}</span><em>{e(b["cap"])}</em></p></div>'
 
+def soon(b):
+    return f'<figure class="soon"><div><img src="../assets/img/{b["soon"]}.webp" width="1200" height="675" alt=""><span lang="en">Coming Soon</span></div><figcaption>{e(b["cap"])}</figcaption></figure>'
+
 def demo(b):
     return '<div class="demo"><span>시연 링크</span>' + ''.join(f'<a href="{e(u)}" target="_blank" rel="noopener">{e(t)}</a>' for t, u in b['demo']) + '</div>'
 
@@ -131,7 +134,7 @@ def pamphlet(b):
             '<button class="pill go">펼치기</button><button class="pill shut" hidden>접기</button><em>팜플렛</em></p><span class="sr" aria-live="polite"></span></div>')
 
 def top(b):
-    return demo(b) if 'demo' in b else pamphlet(b) if 'pamphlet' in b else deck(b, True)
+    return demo(b) if 'demo' in b else soon(b) if 'soon' in b else pamphlet(b) if 'pamphlet' in b else deck(b, True)
 
 def block(b, slug):
     if 'slides' in b: return deck(b, False)
