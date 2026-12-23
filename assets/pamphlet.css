@@ -1,0 +1,33 @@
+/* 3단 접지 팜플렛과 시연 링크 (팜플렛이 있는 상세 페이지에서만 불러온다) */
+.demo{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:24px;font:400 15px/22px var(--fn)}.demo span{color:#777;margin-right:8px}
+.demo a,.pam .pill{display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:22px;background:#efefec;transition:background .2s}.demo a:hover,.pam .pill:hover{background:#e3e3df}
+.demo a::after{content:"";width:10px;height:10px;margin-left:9px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none' stroke='%23111' stroke-width='1.6'%3E%3Cpath d='M1 9 9 1M2.5 1H9v6.5'/%3E%3C/svg%3E")}
+.pam{--w:min(100%,900px,(100svh - 150px)*1.414);margin-top:44px;font:400 15px/22px var(--fn)}
+.pam .view{width:var(--w);aspect-ratio:2526/1786;perspective:2200px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pam .sheet,.pam .pn{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s var(--e)}
+.pam .view,.pam .sheet{position:relative}.pam .sheet{height:100%}
+/* 표지는 제자리에 있고, 뒷면은 표지 왼쪽 선에서, 날개는 뒷면 왼쪽 선에서 펼쳐진다 */
+.pam .sheet{transform:translateX(-33.25%)}
+.pam .c{left:66.51%;width:33.49%;right:auto}
+.pam .b{left:auto;right:100%;width:101.06%;transform-origin:100% 50%;transform:rotateY(-178deg)}
+.pam .f{left:auto;right:100%;width:96.49%;transform-origin:100% 50%;transform:rotateY(-180.3deg)}
+.pam .open .sheet,.pam .flip .sheet{transform:none}.pam .flip .sheet{transform:rotateY(180deg)}
+.pam .open .pn{transform:none}
+.pam .open .f{transition-delay:.12s}
+/* 다 접히면 뒤에 겹친 두 칸은 숨긴다 */
+.pam .b{visibility:hidden;transition:transform .7s var(--e),visibility 0s .7s}.pam .open .b{visibility:visible;transition-delay:0s}
+.pam img{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#d9d8d3}
+.pam .in{transform:rotateY(180deg)}
+.pam .c>img{box-shadow:0 0 34px rgba(0,0,0,.16)}.pam .open .pn>img{box-shadow:0 3px 26px rgba(0,0,0,.1)}
+.pam p{display:flex;align-items:center;gap:8px;margin-top:16px;min-height:44px}.pam p em{color:#666;margin-left:8px}
+.pam .one,.pam .pv,.pam .nx,.pam .no{display:none}.pam [hidden]{display:none}
+.win>.pam+section{margin-top:44px}
+@media (max-width:999px){
+.demo{margin-top:18px}.demo span{flex-basis:100%;margin:0}.demo a{padding:0 18px}
+.pam{margin-top:32px}.pam .view{width:min(100%,340px,max(250px,(100svh - 190px)*.476));aspect-ratio:850/1786;margin:auto;perspective:1400px;touch-action:pan-y pinch-zoom}
+.pam .sheet{display:none}
+.pam .one{display:block;position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s var(--e)}
+.pam .one img{box-shadow:0 2px 20px rgba(0,0,0,.14)}
+.pam p{flex-wrap:wrap}.pam .is-open .pv,.pam .is-open .nx{display:block}.pam .is-open .no{display:inline}.pam .pill{padding:0 18px}.pam p em{margin-left:4px}.pam .is-open em{display:none}
+.win>.pam+section{margin-top:36px}
+}

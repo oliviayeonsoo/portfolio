@@ -113,10 +113,25 @@ def home():
 '''
 
 def deck(b, first):
-    d, c = b['slides'], b['n']
+    d = b['slides']; c = b.get('n') or len([x for x in os.listdir(f'{R}/assets/slides/{d}') if x.endswith('.webp')])
     im = ''.join(f'<li><button aria-label="{i}번째 슬라이드 크게 보기"><img src="../assets/slides/{d}/{i:02d}.webp" width="1200" height="675" alt="{e(b["cap"])} {i}쪽"' + ('' if first and i < 3 else ' loading="lazy"') + '></button></li>' for i in range(1, c + 1))
     nav = '<button class="pv" aria-label="이전 슬라이드" disabled><i></i></button><button class="nx" aria-label="다음 슬라이드"><i></i></button>' if c > 1 else ''
     return f'<div class="deck"><ul>{im}</ul><p>{nav}<span><b>1</b> / {c}</span><em>{e(b["cap"])}</em></p></div>'
+
+def demo(b):
+    return '<div class="demo"><span>시연 링크</span>' + ''.join(f'<a href="{e(u)}" target="_blank" rel="noopener">{e(t)}</a>' for t, u in b['demo']) + '</div>'
+
+def pamphlet(b):
+    d = b['pamphlet']
+    im = lambda s, i: f'<img class="{"out" if s == "outer" else "in"}" data-n="{i}" src="../assets/pamphlet/{d}/{s}-{i}.webp?v={ver(f"assets/pamphlet/{d}/{s}-{i}.webp")}" alt="팜플렛 {"겉면" if s == "outer" else "안면"} {i}칸" draggable="false">'
+    pn = lambda c, o, n, kid='': f'<div class="pn {c}">{im("outer", o)}{im("inner", n)}{kid}</div>'
+    return ('<div class="pam"><div class="view"><div class="sheet">' + pn('c', 3, 1, pn('b', 2, 2, pn('f', 1, 3))) + '</div>'
+            '<div class="one"><img alt=""><img class="in" alt=""></div></div>'
+            '<p><button class="pv" aria-label="이전 칸"><i></i></button><button class="nx" aria-label="다음 칸"><i></i></button><span class="no"></span>'
+            '<button class="pill go">펼치기</button><button class="pill shut" hidden>접기</button><em>팜플렛</em></p><span class="sr" aria-live="polite"></span></div>')
+
+def top(b):
+    return demo(b) if 'demo' in b else pamphlet(b) if 'pamphlet' in b else deck(b, True)
 
 def block(b, slug):
     if 'slides' in b: return deck(b, False)
@@ -151,19 +166,21 @@ DESC = {s: d for s, *_, d, _ in CURTAIN}; DESC.update({s: d for _, rs in RESEARC
 OG = {s: im + '.jpg' for s, _, _, im, *_ in CURTAIN}; OG.update({'supply-chain-risk': 'cover-risk.jpg', 'cosmetic-reports': 'cover-cosmetic.jpg', 'tilt-scroll': 'cover-tilt.jpg'})
 
 def detail(p):
-    s = p['slug']; desc = DESC.get(s) or ', '.join(v for _, v in p['info'])
+    pam = any('pamphlet' in b for b in p['blocks']); s = p['slug']; desc = DESC.get(s) or ', '.join(v for _, v in p['info'])
     dl = ''.join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a, b in p['info'])
     bd = ''.join(f'<li>{e(x)}</li>' for x in p['badges'])
     secs = ''.join(f'<section><h2>{e(x["h"])}</h2><div>' + ''.join(block(b, s) for b in x['blocks']) + '</div></section>' for x in p['sections'])
-    return head(f'{p["title"]} | 공연수 포트폴리오', desc, '../', s + '/', OG.get(s, 'og.jpg')) + f'''
+    return head(f'{p["title"]} | 공연수 포트폴리오', desc, '../', s + '/', OG.get(s, 'og.jpg')).replace('</head>', f'''<link rel="stylesheet" href="../assets/pamphlet.css?v={ver('assets/pamphlet.css')}">
+</head>''' if pam else '</head>') + f'''
 <body class="detail c-{p['cat']}">
 {side('../', s)}
 <main><article class="win">
 <header><p>{e(p['org'])}</p><h1{' class="long"' if len(p['title']) > 40 else ''}>{e(p['title'])}</h1><div class="meta"><dl>{dl}</dl>{f'<ul>{bd}</ul>' if bd else ''}</div></header>
-{''.join(deck(b, True) for b in p['blocks'])}
+{''.join(top(b) for b in p['blocks'])}
 {secs}
 </article></main>
-<script src="../assets/main.js?v={ver('assets/main.js')}" defer></script>
+<script src="../assets/main.js?v={ver('assets/main.js')}" defer></script>{f"""
+<script src="../assets/pamphlet.js?v={ver('assets/pamphlet.js')}" defer></script>""" if pam else ''}
 </body>
 </html>
 '''
