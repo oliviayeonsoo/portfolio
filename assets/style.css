@@ -161,7 +161,8 @@ dialog{border:0;padding:0;margin:auto;background:none;width:100vw;height:100dvh;
 
 /* 작은 노트북 */
 @media (max-width:1359px){:root{--L:262px}.side nav{grid-template-columns:1fr;grid-template-rows:none}.g-work{grid-row:auto}.g+.g{margin-top:16px}.side li a{padding:2px 0;font-size:13.5px}.foot p{margin-top:14px}.detail .side nav{margin-top:26px}.panel{padding-inline:40px}.tx>b{font-size:22px}.nm b{font-size:15px}.nm{font-size:12.5px;padding:18px 0}.ev{gap:10px}.ev a,.ev .host{font-size:13px}.ev b{font-size:13.5px}.win{padding-inline:36px}.deck{margin-right:-36px}.win>section{grid-template-columns:130px 1fr}}
-@media (min-width:1000px) and (max-height:700px){.panel{padding-block:32px 28px}.cur{margin-top:22px}.phs{margin-top:16px}.ev{margin-top:18px}.re{margin-top:34px}.re button{height:70px}}
+@media (min-width:1000px) and (max-height:820px){.re{margin-top:34px}.re button{height:62px;font-size:23px}.re .fold a{padding-bottom:20px}.re li:has(a+a) a:first-child{padding-bottom:12px}}
+@media (min-width:1000px) and (max-height:700px){.panel{padding-block:32px 28px}.cur{margin-top:22px}.phs{margin-top:16px}.ev{margin-top:18px}.re{margin-top:22px}.re button{height:54px;font-size:21px}.re .fold a{padding-bottom:14px}.g+.g{margin-top:10px}}
 @media (min-width:1000px) and (pointer:coarse){html:has(.home){scroll-snap-type:y mandatory}.hero,.sec{scroll-snap-align:start;scroll-snap-stop:always}}
 
 /* 모바일 */

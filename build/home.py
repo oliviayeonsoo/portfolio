@@ -7,7 +7,7 @@ BOOKING = 'https://calendar.app.google/R2SE1XGLbSVS62XC9'
 MENU = [
     ('기업 및 기관', 'work', [('LG생활건강', 'moss-plate'), ('카카오뱅크 & 케이뱅크', 'bank-idea'), ('LG전자', 'lg-esg'), ('서울특별시', 'universal-seoul'), ('아산나눔재단', 'majungmul'), ('Shopl&Company', 'shopl'), ('Deloitte', 'deloitte'), ('조선일보', 'chosun')]),
     ('아나운서 및 통역', 'stage', [('2026 개천절 경축식 통역', 'national-foundation-day'), ('서울국제무용콩쿠르', 'dance-competition'), ('G-Connect Day', 'g-connect-day'), ('Sustainable High City Tech Tokyo', 'tokyo-itamae'), ('아시안리더십컨퍼런스', 'asian-leadership')]),
-    ('학술 연구', 'research', [('Supply Chain Optimization', 'supply-chain-risk'), ('Big Data Analysis', 'cosmetic-reports'), ('Human-Computer Interaction', 'tilt-scroll')]),
+    ('학술 연구', 'research', [('Supply Chain Optimization', 'supply-chain-risk'), ('Big Data Analysis', 'cosmetic-reports'), ('Human-Computer Interaction', 'tilt-scroll'), ('Quality Engineering', 'ritz-carlton')]),
 ]
 
 LOGOS = [('lghh', 'LG생활건강', 130, 26), ('kakaobank', '카카오뱅크', 109, 24), ('kbank', '케이뱅크', 90, 22), ('lge', 'LG전자', 95, 26), ('seoul', '서울특별시', 106, 30), ('asan', '아산나눔재단', 123, 24), ('shopl', 'Shopl&Company', 162, 13), ('deloitte', 'Deloitte', 104, 20), ('chosun', '조선일보', 100, 30), ('seoultech', '서울과학기술대학교', 143, 23)]
@@ -61,8 +61,13 @@ EVENTS = [
     ('asian-leadership', 'event-alc', 'Asian Leadership\nConference', 'en', '아시안리더십컨퍼런스', '', '해외 연사 응대, 콘텐츠 제작, 2024.05'),
 ]
 RESEARCH = [
-    ('Supply Chain Optimization', [('supply-chain-risk', '#84a6e0', 'Predicting Cross-Border E-Commerce Sales Declines under Supply Chain Risk', '어느 나라에 팔면 안전한지 점수로 비교')]),
-    ('Big Data Analysis', [('cosmetic-reports', '#4a6888', '화장품 부작용 신고 분석', '신고가 많으면 위험한 화장품인지 확인')]),
-    ('Human-Computer Interaction', [('tilt-scroll', '#4cb97f', '누워서 기울여 넘기기 실험', '엄지 대신 손목으로 넘길 수 있는지 실험')]),
+    ('Supply Chain Optimization', [('supply-chain-risk', '#84a6e0', 'Predicting Cross-Border E-Commerce Sales Declines under Supply Chain Risk'), ('mytra-warehouse', '#8a7fe0', 'Redesigning Warehouse Material Flow: A Case Study of Mytra')]),
+    ('Big Data Analysis', [('cosmetic-reports', '#4a6888', 'Analyzing Report Volume and Severity in FDA Cosmetic Adverse Event Reports')]),
+    ('Human-Computer Interaction', [('tilt-scroll', '#4cb97f', 'Evaluating Adaptive Tilt Scrolling against Thumb Swiping While Lying Down')]),
+    ('Quality Engineering', [('ritz-carlton', '#b39a86', 'Managing Service Quality with Defect Data: A Case Study of The Ritz-Carlton')]),
 ]
+# 화면에는 안 나오고 링크 미리보기와 검색 결과에만 쓰는 설명
+META = {'supply-chain-risk': '어느 나라에 팔면 안전한지 점수로 비교', 'cosmetic-reports': '신고가 많으면 위험한 화장품인지 확인', 'tilt-scroll': '엄지 대신 손목으로 넘길 수 있는지 실험', 'mytra-warehouse': '공급사슬관리 팀 프로젝트', 'ritz-carlton': '품질공학 개인 과제'}
+# 왼쪽 목록에 따로 없는 상세: 어느 항목에 속하는지
+UNDER = {'jupjup-rental': 'moss-plate', 'mytra-warehouse': 'supply-chain-risk'}
 PHOTOS = {'dance-competition': 'event-dance', 'g-connect-day': 'event-gconnect', 'tokyo-itamae': 'event-tokyo', 'asian-leadership': 'event-alc'}

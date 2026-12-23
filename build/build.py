@@ -36,7 +36,7 @@ def head(title, desc, up, path, img):
 def menu(up, now=''):
     g = ''
     for h, i, items in MENU:
-        g += f'<div class="g g-{i}"><a class="gh" href="{up}#{i}" data-sec="{i}">{e(h)}</a><ul>' + ''.join(f'<li><a href="{up}{s}/"' + (' aria-current="page"' if s == now else ' class="now-in"' if (now, s) == ('jupjup-rental', 'moss-plate') else '') + f'>{e(n)}</a></li>' for n, s in items) + '</ul></div>'
+        g += f'<div class="g g-{i}"><a class="gh" href="{up}#{i}" data-sec="{i}">{e(h)}</a><ul>' + ''.join(f'<li><a href="{up}{s}/"' + (' aria-current="page"' if s == now else ' class="now-in"' if UNDER.get(now) == s else '') + f'>{e(n)}</a></li>' for n, s in items) + '</ul></div>'
     return g
 
 def side(up, now=''):
@@ -97,7 +97,7 @@ def home():
     et = ''.join(f'<li><a href="{s}/"><b>{e(a)}</b><span>{e(b)}</span></a></li>' for s, a, b in ETC)
     ph = ''.join(f'<div class="ph{" on" if i == 0 else ""}{"" if im else " plain"}">' + (f'<img src="assets/img/{im}.webp" alt="" loading="lazy">' if im else '') + f'<strong lang="{l}">{br(t)}</strong></div>' for i, (s, im, t, l, *_) in enumerate(EVENTS))
     ev = ''.join(f'<li{" class=on" if i == 0 else ""}><a href="{s}/"><b>{e(nm)}</b>' + (f'<span class="host">{e(h)}</span>' if h else '') + f'<span>{e(r)}</span></a></li>' for i, (s, _, _, _, nm, h, r) in enumerate(EVENTS))
-    re_ = ''.join(f'<li><button aria-expanded="false">{e(f)}<i class="plus"></i></button><div class="fold"><div>' + ''.join(f'<a href="{s}/" style="--c:{c}"><b>{e(t)}</b><span>{e(d)}</span></a>' for s, c, t, d in rs) + '</div></div></li>' for f, rs in RESEARCH)
+    re_ = ''.join(f'<li><button aria-expanded="false">{e(f)}<i class="plus"></i></button><div class="fold"><div>' + ''.join(f'<a href="{s}/" style="--c:{c}"><b>{e(t)}</b></a>' for s, c, t in rs) + '</div></div></li>' for f, rs in RESEARCH)
     return head('공연수 YeonSoo Kong | 기획자 포트폴리오', '공학부터 경영, 디자인을 아우르며 기획부터 구현까지 이끄는 기획자, 공연수라고 합니다.', '', '', 'og.jpg') + f'''
 <body class="home">
 {side('')}
@@ -162,8 +162,8 @@ def block(b, slug):
         return f'<div class="tb{wide}" tabindex="0"><table><colgroup>{cols}</colgroup><thead><tr>' + ''.join(f'<th scope="col">{e(x)}</th>' for x in h) + '</tr></thead><tbody>' + ''.join('<tr>' + ''.join(f'<td>{md(x)}</td>' for x in r) + '</tr>' for r in t[1:]) + '</tbody></table></div>'
     raise ValueError(b)
 
-DESC = {s: d for s, *_, d, _ in CURTAIN}; DESC.update({s: d for _, rs in RESEARCH for s, _, _, d in rs})
-OG = {s: im + '.jpg' for s, _, _, im, *_ in CURTAIN}; OG.update({'supply-chain-risk': 'cover-risk.jpg', 'cosmetic-reports': 'cover-cosmetic.jpg', 'tilt-scroll': 'cover-tilt.jpg'})
+DESC = {s: d for s, *_, d, _ in CURTAIN}; DESC.update(META)
+OG = {s: im + '.jpg' for s, _, _, im, *_ in CURTAIN}; OG.update({'supply-chain-risk': 'cover-risk.jpg', 'cosmetic-reports': 'cover-cosmetic.jpg', 'tilt-scroll': 'cover-tilt.jpg', 'mytra-warehouse': 'cover-mytra.jpg', 'ritz-carlton': 'cover-ritz.jpg'})
 
 def detail(p):
     pam = any('pamphlet' in b for b in p['blocks']); s = p['slug']; desc = DESC.get(s) or ', '.join(v for _, v in p['info'])
